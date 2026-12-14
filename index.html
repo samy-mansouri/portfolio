@@ -1,813 +1,506 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de Samy Mansouri — étudiant en BUT Génie Électrique et Informatique Industrielle à l'IUT de Troyes. Compétences techniques, projets SAE, matières et CV." />
-  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Samy Mansouri — Portfolio GEII</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Portfolio de Samy Mansouri, étudiant en 2e année de BUT GEII, parcours Électronique et Systèmes Embarqués, à l'IUT de Troyes. Projets SAÉ, compétences et parcours." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>S</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230071ec%22/><text x=%2250%22 y=%2268%22 font-family=%22-apple-system,Segoe UI,sans-serif%22 font-size=%2252%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>SM</text></svg>" />
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo" aria-label="Accueil">SM<span>.</span></a>
-    <nav>
-      <a href="#ac">Apprentissages</a>
-      <a href="#tech">Techniques</a>
-      <a href="#matieres">Matières</a>
-      <a href="#sae">SAE</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- Barre de navigation flottante (couche fonctionnelle : seule à utiliser le verre) -->
+  <header class="toolbar" role="banner">
+    <a class="brand" href="#top" aria-label="Samy Mansouri, retour en haut">Samy Mansouri</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#projets" data-nav="projets">Projets</a></li>
+        <li><a href="#competences" data-nav="competences">Compétences</a></li>
+        <li><a href="#matieres" data-nav="matieres">Matières</a></li>
+        <li><a href="#parcours" data-nav="parcours">Parcours</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
     </nav>
+    <a class="btn btn-tinted btn-small" href="images/cv.pdf" target="_blank" rel="noopener">Voir le CV</a>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero-inner">
-        <p class="eyebrow">Étudiant — BUT Génie Électrique &amp; Informatique Industrielle</p>
-        <h1>Samy Mansouri<span class="dot">.</span></h1>
-        <p class="tagline">
-          Première année à l'IUT de Troyes. À la recherche d'un <strong>stage en électrique
-          ou en informatique industrielle</strong> à partir de <strong>janvier 2027</strong>.
-          Mon objectif : intégrer une école d'ingénieur pour devenir ingénieur en électronique.
-        </p>
-        <div class="cta">
-          <a href="#tech" class="btn btn-primary">Voir mes compétences</a>
-          <a href="images/cv.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Télécharger le CV (PDF)</a>
+  <main id="main">
+    <!-- ================= EN-TÊTE ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="trace" viewBox="0 0 600 120" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0 60 H70 V20 H150 V100 H230 V20 H310 C340 20 340 100 370 100 S400 20 430 20 S460 100 490 100 S520 20 550 20 S580 60 600 60" />
+      </svg>
+      <p class="eyebrow">BUT GEII · 2e année · Parcours ESE</p>
+      <h1 id="hero-title">Samy Mansouri</h1>
+      <p class="lead">
+        Étudiant en Génie Électrique et Informatique Industrielle à l'IUT de Troyes,
+        spécialité <strong>Électronique et Systèmes Embarqués</strong>. J'aime quand le code
+        rencontre le matériel : capteurs, cartes, moteurs et tout ce qui se mesure à l'oscilloscope.
+      </p>
+      <p class="lead small">Objectif : intégrer une école d'ingénieur pour devenir ingénieur en électronique.</p>
+      <div class="hero-actions">
+        <a class="btn btn-filled" href="#projets">Voir mes projets</a>
+        <a class="btn btn-tinted" href="#contact">Me contacter</a>
+      </div>
+      <ul class="facts" aria-label="Informations clés">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Bréviandes (Aube), Grand Est</li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>IUT de Troyes — Université de Reims</li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></span>Permis B avec véhicule</li>
+      </ul>
+    </section>
+
+    <!-- ================= PROJETS ================= -->
+    <section class="section" id="projets" aria-labelledby="projets-title">
+      <div class="section-head">
+        <p class="eyebrow">Situations d'Apprentissage et d'Évaluation</p>
+        <h2 id="projets-title">Projets</h2>
+        <p class="section-intro">Chaque SAÉ est un projet concret, mené en équipe, qui valide des apprentissages critiques du référentiel GEII.</p>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Année des projets">
+        <button role="tab" id="tab-a2" aria-controls="panel-a2" aria-selected="true">2e année</button>
+        <button role="tab" id="tab-a1" aria-controls="panel-a1" aria-selected="false" tabindex="-1">1re année</button>
+      </div>
+
+      <!-- ---------- 2e ANNÉE ---------- -->
+      <div class="panel" id="panel-a2" role="tabpanel" aria-labelledby="tab-a2">
+
+        <article class="project" id="sae-voiture">
+          <div class="project-head">
+            <p class="tag">SAÉ 3 · Informatique · Octobre 2026</p>
+            <h3>Voiture autonome</h3>
+            <p class="project-lead">
+              Programmer en C++ et Qt une voiture capable de rouler seule : d'abord dans un simulateur,
+              puis sur une vraie voiture pilotée par une Raspberry Pi 5, avec un lidar 360°.
+              En équipe de trois : Emir Kocaturk a fait l'interface, Ines Azzedine les tests et la batterie,
+              et moi <strong>le comportement de la voiture</strong> et le test du driver moteur.
+            </p>
+            <ul class="chips" aria-label="Technologies">
+              <li>C++</li><li>Qt (signaux et slots)</li><li>POO</li><li>QtTest</li><li>Raspberry Pi 5</li><li>Lidar RPLidar</li><li>I2C</li><li>TCP</li>
+            </ul>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Mon travail</h4>
+              <ul class="list">
+                <li><strong>Test unitaire du driver moteur MD04</strong> : 9 cas pilotés par données, vérifiés avec <code>QCOMPARE</code>, sur les registres de vitesse et de sens.</li>
+                <li><strong>Suivi de bord</strong> : la voiture lit la distance au mur dans le lidar et corrige sa trajectoire avec un correcteur proportionnel.</li>
+                <li><strong>Voiture réelle</strong> : suivi de mur, évitement d'obstacles, marche arrière, et détection de blocage avec les capteurs TFmini.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Ce que j'en retiens</h4>
+              <p>
+                L'architecture sépare <em>ce que fait</em> la voiture (le comportement) de <em>comment</em> elle le fait
+                (le matériel). Grâce à ça, le même code de conduite est passé du simulateur au vrai robot.
+                Les réglages se sont faits par essais : consigne de 500 à 800 mm, vitesse de 0,5 à 0,3 dans les virages,
+                recul réduit à 5 mesures.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery">
+            <figure>
+              <a href="images/s3/voiture_diagramme_classes.jpg" target="_blank" rel="noopener"><img class="fit" src="images/s3/voiture_diagramme_classes.jpg" alt="Diagramme de classes de la voiture réelle : matériel, comportements et correcteurs" loading="lazy" width="1600" height="878" /></a>
+              <figcaption>Diagramme de classes de la voiture réelle</figcaption>
+            </figure>
+            <figure>
+              <a href="images/s3/voiture_logigramme.jpg" target="_blank" rel="noopener"><img class="fit" src="images/s3/voiture_logigramme.jpg" alt="Logigramme de la méthode de suivi de bord" loading="lazy" width="1600" height="1118" /></a>
+              <figcaption>Logigramme du suivi de bord</figcaption>
+            </figure>
+            <figure>
+              <a href="images/s3/voiture_tcp.jpg" target="_blank" rel="noopener"><img class="fit" src="images/s3/voiture_tcp.jpg" alt="Échanges TCP entre la voiture réelle et l'interface, ports 1234 à 1242" loading="lazy" width="1600" height="824" /></a>
+              <figcaption>Échanges TCP voiture ↔ interface</figcaption>
+            </figure>
+          </div>
+
+          <div class="ac-row">
+            <h4>Apprentissages critiques</h4>
+            <ul class="chips chips-ac">
+              <li><a href="#ac21-01">AC 21.01</a></li><li><a href="#ac22-01">AC 22.01</a></li><li><a href="#ac23-02">AC 23.02</a></li><li><a href="#ac23-03">AC 23.03</a></li><li><a href="#ac24-01">AC 24.01 ESE</a></li><li><a href="#ac24-02">AC 24.02 ESE</a></li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-tinted" href="images/s3/rapport_voiture_autonome.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a>
+          </div>
+        </article>
+
+        <article class="project" id="sae-hp">
+          <div class="project-head">
+            <p class="tag">SAÉ 3 ESE · Électronique · 19 au 23 octobre 2026</p>
+            <h3>Banc de mesure d'impédance d'un haut-parleur</h3>
+            <p class="project-lead">
+              Un fabricant veut contrôler sa production en mesurant l'impédance de ses haut-parleurs selon la fréquence.
+              Méthode : la <strong>corrélation sinusoïdale</strong>. On injecte un courant connu, on multiplie la tension
+              par un sinus et un cosinus, et la moyenne donne les parties réelle et imaginaire de l'impédance.
+            </p>
+            <ul class="chips" aria-label="Technologies">
+              <li>MATLAB / Octave</li><li>Arduino Mega</li><li>PWM</li><li>Filtres RC</li><li>Source de Howland</li><li>Multiplieur MPY634</li><li>CAN</li><li>Oscilloscope</li>
+            </ul>
+          </div>
+
+          <div class="steps" aria-label="Déroulement de la semaine">
+            <div class="step"><span class="step-day">Lun.</span><p>Méthode de corrélation sous MATLAB : on retrouve bien 10 Ω pour la résistance de calibrage.</p></div>
+            <div class="step"><span class="step-day">Mar.</span><p>Étude de la carte analogique : source de courant de Howland, gains, multiplieur, filtre de Rauch.</p></div>
+            <div class="step"><span class="step-day">Mer.</span><p>Sinus à environ 437 Hz généré par l'Arduino en PWM, lissé par un double filtre RC (−42 dB à 10 kHz).</p></div>
+            <div class="step"><span class="step-day">Jeu.</span><p>Liaison AC, injection dans le banc à 100 mVpp, puis décalage de +2,5 V pour le CAN de l'Arduino.</p></div>
+            <div class="step"><span class="step-day">Ven.</span><p>Correction du code d'acquisition et rédaction du rapport.</p></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h4>Problèmes résolus</h4>
+              <ul class="list">
+                <li>Ondulations après un seul filtre RC → deuxième cellule identique.</li>
+                <li>Signal toujours positif (PWM entre 0 et 5 V) → liaison AC.</li>
+                <li>Le CAN refuse les tensions négatives → deux additionneurs à +2,5 V.</li>
+                <li>Voie 2 mal lue → constante écrite en base 8 par erreur et mauvaise référence de tension, corrigées.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Pour aller plus loin</h4>
+              <p>
+                La courbe Z(f) n'a pas pu être tracée dans la semaine. La suite : utiliser la voie SIN pour
+                obtenir la partie imaginaire, balayer de 10 Hz à 1 kHz et trouver la fréquence de résonance du haut-parleur.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery">
+            <figure>
+              <a href="images/s3/hp_oscilloscope.jpg" target="_blank" rel="noopener"><img src="images/s3/hp_oscilloscope.jpg" alt="Oscilloscope Rigol affichant le sinus généré" loading="lazy" width="1600" height="1200" /></a>
+              <figcaption>Le sinus généré, à l'oscilloscope</figcaption>
+            </figure>
+            <figure>
+              <a href="images/s3/hp_sinus_filtre.jpg" target="_blank" rel="noopener"><img src="images/s3/hp_sinus_filtre.jpg" alt="Capture d'oscilloscope du signal après le double filtre RC" loading="lazy" width="800" height="480" /></a>
+              <figcaption>Signal après le double filtre RC</figcaption>
+            </figure>
+            <figure>
+              <a href="images/s3/hp_howland.jpg" target="_blank" rel="noopener"><img class="fit" src="images/s3/hp_howland.jpg" alt="Schéma de la source de courant de Howland autour d'un LM675" loading="lazy" width="980" height="830" /></a>
+              <figcaption>Source de courant de Howland</figcaption>
+            </figure>
+            <figure>
+              <a href="images/s3/hp_montage.jpg" target="_blank" rel="noopener"><img src="images/s3/hp_montage.jpg" alt="Montage Arduino et cartes du banc sur la paillasse" loading="lazy" width="1600" height="2134" /></a>
+              <figcaption>Le montage en séance</figcaption>
+            </figure>
+          </div>
+
+          <div class="ac-row">
+            <h4>Apprentissages critiques</h4>
+            <ul class="chips chips-ac">
+              <li><a href="#ac21-01">AC 21.01</a></li><li><a href="#ac21-02">AC 21.02</a></li><li><a href="#ac22-01">AC 22.01</a></li><li><a href="#ac23-03">AC 23.03</a></li><li><a href="#ac23-04">AC 23.04</a></li><li><a href="#ac24-01">AC 24.01 ESE</a></li><li><a href="#ac24-02">AC 24.02 ESE</a></li>
+            </ul>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-tinted" href="images/s3/rapport_haut_parleur.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ---------- 1re ANNÉE ---------- -->
+      <div class="panel" id="panel-a1" role="tabpanel" aria-labelledby="tab-a1" hidden>
+        <div class="cards-grid">
+
+          <article class="mini" id="sae-robot">
+            <p class="tag">SAÉ · 3 semaines · Groupe de 3</p>
+            <h3>Robot suiveur de ligne</h3>
+            <p>Avec Enzo Sam Seng et Abdou Ramanou : un robot qui suit une ligne au sol. Chacun a pris en charge un type de capteur.</p>
+            <ul class="list">
+              <li>4 capteurs infrarouges CNY70 lus en analogique pour le suivi, lus en même temps pour une correction fluide.</li>
+              <li>2 CNY70 de plus détectent les marques latérales qui déclenchent des instructions.</li>
+            </ul>
+            <figure><a href="images/cny70.jpg" target="_blank" rel="noopener"><img src="images/cny70.jpg" alt="Capteur CNY70 utilisé pour le suivi de ligne" loading="lazy" /></a></figure>
+            <p class="ac-inline">AC 11.01 · 11.02 · 11.03 · 12.01 · 12.02 · 12.03</p>
+          </article>
+
+          <article class="mini" id="sae-mpo">
+            <p class="tag">SAÉ · Automatisme · Binôme</p>
+            <h3>Station de traitements multiples (MPO)</h3>
+            <p>Avec Arda Acar : programmer la maquette MPO comme une vraie machine de production, autour d'un Grafcet de production normale.</p>
+            <ul class="list">
+              <li>Cycle : cuisson au four, sciage, évacuation par bande transporteuse.</li>
+              <li>Grafcets d'initialisation, de conduite et d'arrêt d'urgence.</li>
+              <li>Supervision sur IHM Schneider Harmony.</li>
+            </ul>
+            <div class="duo">
+              <a href="images/mpo_maquette.jpg" target="_blank" rel="noopener"><img src="images/mpo_maquette.jpg" alt="Maquette MPO : four, scie et bande transporteuse" loading="lazy" /></a>
+              <a href="images/mpo_supervision.jpg" target="_blank" rel="noopener"><img src="images/mpo_supervision.jpg" alt="Écran de supervision Schneider Harmony de la maquette MPO" loading="lazy" /></a>
+            </div>
+            <p class="ac-inline">AC 11.01 · 11.02 · 11.03 · 12.01 · 12.02 · 12.03</p>
+          </article>
+
+          <article class="mini" id="sae-regulateur">
+            <p class="tag">SAÉ · Électronique</p>
+            <h3>Régulateur de température</h3>
+            <p>Le projet le plus complet de 1re année : analyse fonctionnelle, prototype soudé sur plaque pastillée et dossier de fabrication.</p>
+            <ul class="list">
+              <li>Schéma fonctionnel de chaque étape à partir du cahier des charges.</li>
+              <li>Procédure d'essai après chaque fonction réalisée.</li>
+            </ul>
+            <p class="ac-inline">AC 11.01 · 11.02 · 11.03 · 12.01</p>
+            <a class="link" href="images/rapport_regulateur.pdf" target="_blank" rel="noopener">Lire le rapport (PDF)</a>
+          </article>
+
+          <article class="mini" id="sae-multimetre">
+            <p class="tag">SAÉ · 3 journées</p>
+            <h3>Multimètre</h3>
+            <p>Calculs, routage du PCB sur KiCad, soudure et programmation d'un Arduino Nano.</p>
+            <ul class="list">
+              <li>Voltmètre et ohmmètre avec calibre automatique, ampèremètre.</li>
+              <li>Afficheur 4 digits multiplexé, choix du mode par bouton.</li>
+            </ul>
+            <div class="trio">
+              <a href="images/multimetre_1.jpg" target="_blank" rel="noopener"><img src="images/multimetre_1.jpg" alt="Multimètre, vue 1" loading="lazy" /></a>
+              <a href="images/multimetre_2.jpg" target="_blank" rel="noopener"><img src="images/multimetre_2.jpg" alt="Multimètre, vue 2" loading="lazy" /></a>
+              <a href="images/multimetre_3.jpg" target="_blank" rel="noopener"><img src="images/multimetre_3.jpg" alt="Multimètre, vue 3" loading="lazy" /></a>
+            </div>
+            <p class="ac-inline">AC 11.02 · 12.01</p>
+          </article>
+
+          <article class="mini" id="sae-shield">
+            <p class="tag">SAÉ · Électronique</p>
+            <h3>Shield Arduino Nano</h3>
+            <p>Soudure CMS au four à refusion et traversante à la main, contrôle des soudures puis programmes de test de chaque composant (LED, CTN, potentiomètre…).</p>
+            <div class="duo">
+              <a href="images/sae_shield_1.jpg" target="_blank" rel="noopener"><img src="images/sae_shield_1.jpg" alt="Shield Arduino Nano, vue 1" loading="lazy" /></a>
+              <a href="images/sae_shield_2.jpg" target="_blank" rel="noopener"><img src="images/sae_shield_2.jpg" alt="Shield Arduino Nano, vue 2" loading="lazy" /></a>
+            </div>
+            <p class="ac-inline">AC 11.02 · 12.01</p>
+          </article>
+
+          <article class="mini" id="sae-armoire">
+            <p class="tag">SAÉ · Énergie · Binôme</p>
+            <h3>Câblage d'une armoire électrique</h3>
+            <p>Avec Arda Acar : câblage d'après schéma, tests des sorties automate et de continuité.</p>
+            <ul class="list">
+              <li>Sectionneur, disjoncteurs magnétothermiques, contacteurs avec inversion du sens moteur.</li>
+              <li>Consignation et VAT avant chaque intervention, avec les EPI.</li>
+            </ul>
+            <figure><a href="images/armoire.jpg" target="_blank" rel="noopener"><img src="images/armoire.jpg" alt="Armoire électrique câblée : disjoncteurs, contacteurs et borniers" loading="lazy" /></a></figure>
+            <p class="ac-inline">AC 11.01 · 12.01</p>
+          </article>
         </div>
-        <ul class="hero-meta">
-          <li><span aria-hidden="true">📍</span> Bréviandes (Aube), Grand Est</li>
-          <li><span aria-hidden="true">🎓</span> IUT de Troyes — BUT GEII</li>
-          <li><span aria-hidden="true">🚗</span> Permis B avec véhicule</li>
-          <li><span aria-hidden="true">✉</span> <a href="mailto:samy.mansouri@etudiant.univ-reims.fr">samy.mansouri@etudiant.univ-reims.fr</a></li>
-        </ul>
       </div>
     </section>
 
-    <!-- APPRENTISSAGES CRITIQUES -->
-    <section id="ac" class="reveal section-feature">
+    <!-- ================= COMPÉTENCES ================= -->
+    <section class="section" id="competences" aria-labelledby="comp-title">
       <div class="section-head">
-        <p class="kicker">Référentiel BUT GEII</p>
-        <h2>Apprentissages critiques</h2>
-        <p class="lead">
-          Mes compétences sont structurées autour de deux blocs : <strong>Concevoir</strong>
-          et <strong>Vérifier</strong>. Chaque apprentissage critique est validé par des
-          projets concrets — cliquez sur les badges pour accéder au projet correspondant.
-        </p>
+        <p class="eyebrow">Référentiel BUT GEII</p>
+        <h2 id="comp-title">Compétences</h2>
+        <p class="section-intro">Les apprentissages critiques validés, et les projets qui le prouvent.</p>
       </div>
 
-      <div class="comp-grid">
-        <article class="comp-card">
-          <div class="comp-card-head">
-            <span class="comp-num">01</span>
-            <h3>Concevoir</h3>
-            <p>Analyser, prototyper et documenter une solution technique.</p>
-          </div>
-          <ul class="ac-list">
-            <li id="ac-11-01">
-              <span class="ac-code">AC 11.01</span>
-              <h4>Produire une analyse fonctionnelle d'un système simple</h4>
-              <div class="ac-tags">
-                <a href="#sae-regulateur" class="ac-tag">SAE Régulateur de température</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-                <a href="#sae-energie" class="ac-tag">SAE Armoire électrique</a>
-              </div>
-            </li>
-            <li id="ac-11-02">
-              <span class="ac-code">AC 11.02</span>
-              <h4>Réaliser un prototype matériel et/ou logiciel</h4>
-              <div class="ac-tags">
-                <a href="#sae-shield" class="ac-tag">SAE Shield Nano</a>
-                <a href="#sae-multimetre" class="ac-tag">SAE Multimètre</a>
-                <a href="#sae-regulateur" class="ac-tag">SAE Régulateur</a>
-                <a href="#mat-electronique" class="ac-tag">TP Électronique</a>
-                <a href="#mat-informatique" class="ac-tag">TP Informatique</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-              </div>
-            </li>
-            <li id="ac-11-03">
-              <span class="ac-code">AC 11.03</span>
-              <h4>Rédiger un dossier de fabrication à partir d'un dossier de conception</h4>
-              <div class="ac-tags">
-                <a href="#sae-regulateur" class="ac-tag">SAE Régulateur de température</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-              </div>
-            </li>
+      <h3 class="group-title">2e année — parcours ESE</h3>
+      <div class="ac-groups">
+        <div class="group">
+          <h4 class="group-head">Concevoir</h4>
+          <ul class="inset-list">
+            <li id="ac21-01"><span class="code">AC 21.01</span><span class="txt">Proposer des solutions techniques liées à l'analyse fonctionnelle</span><span class="links"><a href="#sae-voiture">Voiture</a><a href="#sae-hp">Haut-parleur</a></span></li>
+            <li id="ac21-02"><span class="code">AC 21.02</span><span class="txt">Dérisquer les solutions techniques retenues</span><span class="links"><a href="#sae-hp">Haut-parleur</a></span></li>
           </ul>
-        </article>
+        </div>
+        <div class="group">
+          <h4 class="group-head">Vérifier</h4>
+          <ul class="inset-list">
+            <li id="ac22-01"><span class="code">AC 22.01</span><span class="txt">Identifier les tests et mesures pour valider le fonctionnement d'un système</span><span class="links"><a href="#sae-voiture">Voiture</a><a href="#sae-hp">Haut-parleur</a></span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h4 class="group-head">Maintenir</h4>
+          <ul class="inset-list">
+            <li id="ac23-02"><span class="code">AC 23.02</span><span class="txt">Exécuter une opération de maintenance corrective ou améliorative</span><span class="links"><a href="#sae-voiture">Voiture</a></span></li>
+            <li id="ac23-03"><span class="code">AC 23.03</span><span class="txt">Diagnostiquer un dysfonctionnement dans un système</span><span class="links"><a href="#sae-voiture">Voiture</a><a href="#sae-hp">Haut-parleur</a></span></li>
+            <li id="ac23-04"><span class="code">AC 23.04</span><span class="txt">Identifier la cause racine du dysfonctionnement</span><span class="links"><a href="#sae-hp">Haut-parleur</a></span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h4 class="group-head">Implanter (ESE)</h4>
+          <ul class="inset-list">
+            <li id="ac24-01"><span class="code">AC 24.01</span><span class="txt">Appliquer une procédure de fabrication pour implanter des composants matériels et logiciels</span><span class="links"><a href="#sae-voiture">Voiture</a><a href="#sae-hp">Haut-parleur</a></span></li>
+            <li id="ac24-02"><span class="code">AC 24.02</span><span class="txt">Évaluer la conformité du système</span><span class="links"><a href="#sae-voiture">Voiture</a><a href="#sae-hp">Haut-parleur</a></span></li>
+          </ul>
+        </div>
+      </div>
 
-        <article class="comp-card">
-          <div class="comp-card-head">
-            <span class="comp-num">02</span>
-            <h3>Vérifier</h3>
-            <p>Tester, diagnostiquer et décrire un système.</p>
+      <details class="disclosure">
+        <summary>1re année : Concevoir et Vérifier</summary>
+        <div class="ac-groups">
+          <div class="group">
+            <h4 class="group-head">Concevoir</h4>
+            <ul class="inset-list">
+              <li><span class="code">AC 11.01</span><span class="txt">Produire une analyse fonctionnelle d'un système simple</span><span class="links"><a href="#sae-regulateur" data-year="a1">Régulateur</a><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a><a href="#sae-armoire" data-year="a1">Armoire</a></span></li>
+              <li><span class="code">AC 11.02</span><span class="txt">Réaliser un prototype matériel et/ou logiciel</span><span class="links"><a href="#sae-shield" data-year="a1">Shield</a><a href="#sae-multimetre" data-year="a1">Multimètre</a><a href="#sae-regulateur" data-year="a1">Régulateur</a><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a></span></li>
+              <li><span class="code">AC 11.03</span><span class="txt">Rédiger un dossier de fabrication à partir d'un dossier de conception</span><span class="links"><a href="#sae-regulateur" data-year="a1">Régulateur</a><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a></span></li>
+            </ul>
           </div>
-          <ul class="ac-list">
-            <li id="ac-12-01">
-              <span class="ac-code">AC 12.01</span>
-              <h4>Appliquer une procédure d'essais</h4>
-              <div class="ac-tags">
-                <a href="#sae-shield" class="ac-tag">SAE Shield Nano</a>
-                <a href="#sae-multimetre" class="ac-tag">SAE Multimètre</a>
-                <a href="#sae-regulateur" class="ac-tag">SAE Régulateur</a>
-                <a href="#mat-electronique" class="ac-tag">TP Électronique</a>
-                <a href="#mat-informatique" class="ac-tag">TP Informatique</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-                <a href="#sae-energie" class="ac-tag">SAE Armoire électrique</a>
-              </div>
-            </li>
-            <li id="ac-12-02">
-              <span class="ac-code">AC 12.02</span>
-              <h4>Identifier un dysfonctionnement</h4>
-              <div class="ac-tags">
-                <a href="#mat-electronique" class="ac-tag">TP Électronique</a>
-                <a href="#mat-informatique" class="ac-tag">TP Informatique</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-              </div>
-            </li>
-            <li id="ac-12-03">
-              <span class="ac-code">AC 12.03</span>
-              <h4>Décrire un dysfonctionnement</h4>
-              <div class="ac-tags">
-                <a href="#mat-electronique" class="ac-tag">TP Électronique</a>
-                <a href="#sae-robot" class="ac-tag">SAE Robot suiveur de ligne</a>
-                <a href="#sae-automatisme" class="ac-tag">SAE Automatisme MPO</a>
-              </div>
-            </li>
-          </ul>
-        </article>
+          <div class="group">
+            <h4 class="group-head">Vérifier</h4>
+            <ul class="inset-list">
+              <li><span class="code">AC 12.01</span><span class="txt">Appliquer une procédure d'essais</span><span class="links"><a href="#sae-shield" data-year="a1">Shield</a><a href="#sae-multimetre" data-year="a1">Multimètre</a><a href="#sae-regulateur" data-year="a1">Régulateur</a><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a><a href="#sae-armoire" data-year="a1">Armoire</a></span></li>
+              <li><span class="code">AC 12.02</span><span class="txt">Identifier un dysfonctionnement</span><span class="links"><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a></span></li>
+              <li><span class="code">AC 12.03</span><span class="txt">Décrire un dysfonctionnement</span><span class="links"><a href="#sae-robot" data-year="a1">Robot</a><a href="#sae-mpo" data-year="a1">MPO</a></span></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <h3 class="group-title">Savoir-faire techniques</h3>
+      <div class="skills">
+        <div class="skill"><h4>Programmation</h4><p>C, C++ avec Qt, Python, Java, programmation orientée objet, tests unitaires QtTest</p></div>
+        <div class="skill"><h4>Systèmes embarqués</h4><p>Arduino, ATmega (registres), Raspberry Pi, bus I2C, PWM, conversion analogique-numérique</p></div>
+        <div class="skill"><h4>Électronique</h4><p>Conception de cartes, routage sur KiCad, soudure CMS et traversante, filtres, amplificateurs</p></div>
+        <div class="skill"><h4>Mesure et simulation</h4><p>Oscilloscope, générateur BF, MATLAB / Octave, LTspice</p></div>
+        <div class="skill"><h4>Automatisme</h4><p>Programmation et câblage d'automates : Ladder, Grafcet, FBD sur UnityPro et TwidoSuite ; logique combinatoire et séquentielle</p></div>
+        <div class="skill"><h4>Électrotechnique</h4><p>Câblage et analyse d'armoires, disjoncteurs différentiels, VAT, habilitation électrique B1V</p></div>
+        <div class="skill"><h4>Réseaux et web</h4><p>Protocole TCP, conception réseau sur Packet Tracer, développement web</p></div>
+        <div class="skill"><h4>Langues</h4><p>Anglais B1 · Espagnol B2</p></div>
       </div>
     </section>
 
-    <!-- COMPÉTENCES TECHNIQUES (CV) -->
-    <section id="tech" class="reveal">
+    <!-- ================= MATIÈRES ================= -->
+    <section class="section" id="matieres" aria-labelledby="mat-title">
       <div class="section-head">
-        <p class="kicker">Compétences techniques</p>
-        <h2>Ce que je sais faire</h2>
-        <p class="lead">
-          Compétences acquises en BUT GEII, mobilisées dans mes SAE et travaux pratiques.
-        </p>
+        <p class="eyebrow">Formation</p>
+        <h2 id="mat-title">Les matières du BUT GEII</h2>
+        <p class="section-intro">Le tronc commun de 1re année, en cours magistraux, travaux dirigés et travaux pratiques.</p>
       </div>
-
-      <div class="tech-grid">
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3>Développement embarqué</h3>
-          <ul class="tag-cloud">
-            <li>C</li><li>C++</li><li>Programmation orientée objet</li>
-          </ul>
-        </article>
-
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-          </div>
-          <h3>Microcontrôleurs &amp; plateformes</h3>
-          <ul class="tag-cloud">
-            <li>Arduino</li><li>ATmega</li>
-          </ul>
-        </article>
-
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-9 4 18 3-9h6"/></svg>
-          </div>
+      <div class="cards-grid">
+        <article class="mini mat">
+          <img src="images/photo_electronique.jpg" alt="Travaux pratiques d'électronique" loading="lazy" />
           <h3>Électronique</h3>
-          <ul class="tag-cloud">
-            <li>Conception de cartes</li>
-            <li>Routage sur KiCad</li>
-            <li>Soudure CMS &amp; traversante</li>
-          </ul>
+          <p>Composants et circuits, montages, oscilloscope et procédures d'essai en TP.</p>
         </article>
-
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 17l4-6 4 4 5-7"/></svg>
-          </div>
-          <h3>FPGA, simulation &amp; laboratoire</h3>
-          <ul class="tag-cloud">
-            <li>MATLAB</li><li>LTspice</li>
-            <li>Oscilloscope</li><li>Générateur BF</li>
-            <li>VAT (vérification d'absence de tension)</li>
-          </ul>
-        </article>
-
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          </div>
-          <h3>Électrotechnique</h3>
-          <ul class="tag-cloud">
-            <li>Câblage et analyse d'armoires électriques</li>
-            <li>Étude des disjoncteurs différentiels</li>
-            <li>Habilitation électrique</li>
-          </ul>
-        </article>
-
-        <article class="tech-card">
-          <div class="tech-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <h3>Langues</h3>
-          <ul class="tag-cloud">
-            <li>Anglais — B1</li>
-            <li>Espagnol — B2</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- MATIÈRES BUT GEII -->
-    <section id="matieres" class="reveal">
-      <div class="section-head">
-        <p class="kicker">Formation</p>
-        <h2>Les matières du BUT GEII</h2>
-        <p class="lead">
-          Six grands domaines structurent la première année : électronique, informatique,
-          mathématiques, énergie, automatisme, et matières transversales.
-        </p>
-      </div>
-
-      <div class="mat-grid">
-        <article class="mat-card" id="mat-electronique">
-          <div class="mat-img"><img src="images/photo_electronique.jpg" alt="Travaux pratiques d'électronique" loading="lazy" /></div>
-          <div class="mat-body">
-            <h3>Électronique</h3>
-            <p>
-              Étude des composants et circuits, manipulation d'appareils de mesure en TP.
-              Trois volets : cours magistraux (théorie), TD (exercices d'application),
-              et TP (câblage et mesures). Manipulation de composants, réalisation de
-              montages, utilisation d'oscilloscopes et procédures d'essai.
-            </p>
-            <div class="ac-tags">
-              <a href="#ac-11-02" class="ac-tag">AC 11.02</a>
-              <a href="#ac-12-01" class="ac-tag">AC 12.01</a>
-              <a href="#ac-12-02" class="ac-tag">AC 12.02</a>
-              <a href="#ac-12-03" class="ac-tag">AC 12.03</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="mat-card" id="mat-informatique">
-          <div class="mat-img"><img src="images/tp_informatique.jpg" alt="Shield Arduino Nano utilisé pour les TP d'informatique" loading="lazy" /></div>
-          <div class="mat-body">
-            <h3>Informatique</h3>
-            <p>
-              Programmation en C++ approfondie en TD : fonctions, boucles, structures.
-              En TP, programmation d'Arduino Nano : capteurs, LEDs, boutons. Apprentissage
-              du débogage à travers de nombreux dysfonctionnements identifiés et corrigés.
-            </p>
-            <div class="ac-tags">
-              <a href="#ac-11-02" class="ac-tag">AC 11.02</a>
-              <a href="#ac-12-01" class="ac-tag">AC 12.01</a>
-              <a href="#ac-12-02" class="ac-tag">AC 12.02</a>
-            </div>
-            <details class="code-toggle">
-              <summary>Voir un programme test du Shield Nano</summary>
-              <pre><code>/*
- * Test du fonctionnement des BP et Leds
- */
+        <article class="mini mat">
+          <img src="images/tp_informatique.jpg" alt="Shield Arduino Nano utilisé en TP d'informatique" loading="lazy" />
+          <h3>Informatique</h3>
+          <p>C++ en TD (fonctions, boucles, structures), Arduino Nano en TP avec capteurs, LED et boutons, et beaucoup de débogage.</p>
+          <details class="code-details">
+            <summary>Voir un programme de test du shield</summary>
+<pre><code>/* Test des boutons et des LED */
 unsigned char oldPush = 255;
-
 void setup() {
   DDRD = 0b00100000;
   DDRB = 0b00100000;
   Serial.begin(9600);
-  Serial.println(PIND &amp; 0b00001100);
 }
-
 void loop() {
   if ((PIND &amp; 0b00001100) != oldPush) {
-    // Si les deux BP ne sont pas appuyés, on fait clignoter les LEDs
-    if ((PIND &amp; 0b00000100) &amp;&amp; (PIND &amp; 0b00001000)) {
-      while ((PIND &amp; 0b00000100) &amp;&amp; (PIND &amp; 0b00001000)) {
-        PORTD |=  0b00100000;
-        PORTB &amp;= ~0b00100000;
-        delay(250);
-        PORTD &amp;= ~0b00100000;
-        PORTB |=  0b00100000;
-        delay(250);
-      }
-    }
     // BP1 → LED 1
-    if (!(PIND &amp; 0b00000100)) PORTD |=  0b00100000;
-    else                       PORTD &amp;= ~0b00100000;
+    if (!(PIND &amp; 0b00000100)) PORTD |= 0b00100000;
+    else PORTD &amp;= ~0b00100000;
     // BP2 → LED 2
-    if (!(PIND &amp; 0b00001000)) PORTB |=  0b00000001;
-    else                       PORTB &amp;= ~0b00100000;
+    if (!(PIND &amp; 0b00001000)) PORTB |= 0b00100000;
+    else PORTB &amp;= ~0b00100000;
     delay(1);
     oldPush = PIND &amp; 0b00001100;
-    Serial.println(PIND &amp; 0b00001100);
   }
 }</code></pre>
-            </details>
-          </div>
+          </details>
         </article>
-
-        <article class="mat-card" id="mat-mathematique">
-          <div class="mat-body mat-body-full">
-            <h3>Mathématique</h3>
-            <p>
-              Théorie et application des concepts mathématiques, méthodes de résolution
-              de problèmes, et utilisation d'outils tels que MATLAB, Excel et LTspice.
-              Deux volets : cours magistraux (théorie) et travaux dirigés (résolution
-              d'exercices). Les concepts sont appliqués dans des contextes spécifiques au GEII.
-            </p>
-            <div class="ac-tags">
-              <span class="ac-tag-static">MATLAB</span>
-              <span class="ac-tag-static">LTspice</span>
-              <span class="ac-tag-static">Excel</span>
-            </div>
-          </div>
+        <article class="mini mat">
+          <img src="images/tp_energie.jpg" alt="Câblage d'un tableau de commande de moteur" loading="lazy" />
+          <h3>Énergie</h3>
+          <p>Principes énergétiques, normes de sécurité, schémas électriques et câblage d'un tableau de commande de moteur.</p>
         </article>
-
-        <article class="mat-card" id="mat-energie">
-          <div class="mat-img"><img src="images/tp_energie.jpg" alt="Câblage tableau de commande d'un moteur" loading="lazy" /></div>
-          <div class="mat-body">
-            <h3>Énergie</h3>
-            <p>
-              Principes énergétiques, normes de sécurité en électricité et compréhension
-              de schémas électriques complexes. Trois volets : CM, TD, et TP de mesures
-              et câblage. Réalisation pratique : <em>câblage d'un tableau de commande
-              de moteur</em>.
-            </p>
-            <div class="ac-tags">
-              <span class="ac-tag-static">Câblage armoires</span>
-              <span class="ac-tag-static">Habilitation électrique</span>
-              <span class="ac-tag-static">VAT</span>
-            </div>
-          </div>
+        <article class="mini mat">
+          <img src="images/tp_automatisme_1.jpg" alt="Travaux pratiques d'automatisme" loading="lazy" />
+          <h3>Automatisme</h3>
+          <p>Systèmes automatisés industriels, langage Ladder, programmation et câblage d'automates.</p>
         </article>
-
-        <article class="mat-card" id="mat-automatisme">
-          <div class="mat-img mat-img-split">
-            <a href="images/tp_automatisme_1.jpg" target="_blank" rel="noopener"><img src="images/tp_automatisme_1.jpg" alt="TP Automatisme — vue 1" loading="lazy" /></a>
-            <a href="images/tp_automatisme_2.jpg" target="_blank" rel="noopener"><img src="images/tp_automatisme_2.jpg" alt="TP Automatisme — vue 2" loading="lazy" /></a>
-          </div>
-          <div class="mat-body">
-            <h3>Automatisme</h3>
-            <p>
-              Étude des systèmes automatisés industriels : théorie en CM, exercices de
-              câblage et programmation en TD, et programmation d'automates en TP.
-              Pratique de la programmation en <strong>langage Ladder</strong> et câblage
-              de systèmes autonomes.
-            </p>
-            <div class="ac-tags">
-              <span class="ac-tag-static">Langage Ladder</span>
-              <span class="ac-tag-static">Programmation d'automates</span>
-              <span class="ac-tag-static">Câblage</span>
-            </div>
-          </div>
+        <article class="mini mat">
+          <h3>Mathématiques</h3>
+          <p>Méthodes de résolution appliquées au GEII, avec MATLAB, Excel et LTspice.</p>
         </article>
-
-        <article class="mat-card" id="mat-autres">
-          <div class="mat-body mat-body-full">
-            <h3>Autres matières</h3>
-            <p>
-              Le BUT GEII inclut des matières transversales essentielles :
-              <strong>Culture &amp; Communication</strong> (expression écrite et orale),
-              <strong>Vie d'entreprise</strong> (préparation au monde professionnel)
-              et <strong>Anglais technique</strong> pour évoluer dans un environnement
-              international.
-            </p>
-            <div class="ac-tags">
-              <span class="ac-tag-static">Communication</span>
-              <span class="ac-tag-static">Vie d'entreprise</span>
-              <span class="ac-tag-static">Anglais technique</span>
-            </div>
-          </div>
+        <article class="mini mat">
+          <h3>Transversal</h3>
+          <p>Culture et communication, vie d'entreprise et anglais technique.</p>
         </article>
       </div>
     </section>
 
-    <!-- SAE -->
-    <section id="sae" class="reveal">
+    <!-- ================= PARCOURS ================= -->
+    <section class="section" id="parcours" aria-labelledby="parcours-title">
       <div class="section-head">
-        <p class="kicker">Projets — SAE Première année</p>
-        <h2>Situations d'Apprentissage et d'Évaluation</h2>
-        <p class="lead">Les projets concrets où j'ai mis en pratique les apprentissages critiques.</p>
+        <p class="eyebrow">Formation et expérience</p>
+        <h2 id="parcours-title">Parcours</h2>
       </div>
-
-      <!-- SAE Shield Arduino Nano -->
-      <article class="project featured" id="sae-shield">
-        <div class="project-text">
-          <p class="tag">SAE — Shield Arduino Nano</p>
-          <h3>Shield Arduino Nano</h3>
-          <p>
-            Réalisation complète d'un shield Arduino Nano : soudure du PCB,
-            tests des composants et validation du fonctionnement.
-          </p>
-
-          <h4 class="sub">Objectifs</h4>
-          <ul class="bullets">
-            <li>Réaliser les soudures des composants électroniques sur le PCB</li>
-            <li>S'assurer du bon fonctionnement du shield</li>
-            <li>Tester différents programmes pour valider chaque composant</li>
-          </ul>
-
-          <h4 class="sub">Étapes de réalisation</h4>
-          <div class="steps">
-            <div class="step">
-              <span class="step-num">1</span>
-              <div>
-                <h5>Mise en place des CMS</h5>
-                <p>Organisation des composants de surface sur le PCB, passage au four à refusion pour souder l'ensemble de manière homogène. Soudure manuelle des composants traversants.</p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-num">2</span>
-              <div>
-                <h5>Vérification des soudures</h5>
-                <p>Inspection avec le professeur pour valider la propreté et la qualité des soudures.</p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-num">3</span>
-              <div>
-                <h5>Tests fonctionnels</h5>
-                <p>Téléversement de programmes pour vérifier le bon fonctionnement de chaque composant : diodes, CTN, potentiomètre, etc.</p>
-              </div>
-            </div>
-          </div>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-02" class="ac-tag">AC 11.02 — Prototype</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-          </div>
-        </div>
-
-        <div class="project-gallery">
-          <a href="images/sae_shield_1.jpg" target="_blank" rel="noopener">
-            <img src="images/sae_shield_1.jpg" alt="Shield Arduino Nano — vue 1" loading="lazy" />
-          </a>
-          <a href="images/sae_shield_2.jpg" target="_blank" rel="noopener">
-            <img src="images/sae_shield_2.jpg" alt="Shield Arduino Nano — vue 2" loading="lazy" />
-          </a>
-        </div>
-      </article>
-
-      <!-- SAE Multimètre -->
-      <article class="project featured reverse" id="sae-multimetre">
-        <div class="project-text">
-          <p class="tag">SAE — Multimètre</p>
-          <h3>Multimètre</h3>
-          <p>
-            Conception complète d'un multimètre : réflexion théorique, routage du PCB
-            sur KiCad, soudure et programmation du microcontrôleur Arduino Nano avec
-            multiplexage d'affichage.
-          </p>
-
-          <h4 class="sub">Objectifs</h4>
-          <ul class="bullets">
-            <li>Réflexion théorique et calculs sur le fonctionnement du multimètre</li>
-            <li>Conception du routage du PCB</li>
-            <li>Soudure des composants</li>
-            <li>Programmation du microcontrôleur</li>
-            <li>Multiplexage de l'afficheur 4 digits</li>
-            <li>Voltmètre avec calibrage automatique</li>
-            <li>Ampèremètre</li>
-            <li>Ohmmètre avec calibrage automatique</li>
-          </ul>
-
-          <h4 class="sub">Réalisation du PCB</h4>
-          <p>
-            Première journée : étude théorique et choix des composants. Création du PCB
-            et design des pistes sur <strong>KiCad</strong>. Deuxième journée : premières
-            soudures puis tests pour vérifier l'intégrité des soudures et des composants.
-          </p>
-
-          <h4 class="sub">Programmation</h4>
-          <p>
-            Troisième journée : programmation complète du microcontrôleur (Arduino Nano).
-            Mise en place du multiplexage pour afficher les valeurs sur l'afficheur 4 digits.
-            Sélection du mode (Voltmètre / Ampèremètre / Ohmmètre) via un bouton, avec
-            système de calibrage automatique pour adapter la précision aux valeurs mesurées.
-          </p>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-02" class="ac-tag">AC 11.02 — Prototype</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-          </div>
-        </div>
-
-        <div class="project-gallery">
-          <a href="images/multimetre_1.jpg" target="_blank" rel="noopener">
-            <img src="images/multimetre_1.jpg" alt="Multimètre — vue 1" loading="lazy" />
-          </a>
-          <a href="images/multimetre_2.jpg" target="_blank" rel="noopener">
-            <img src="images/multimetre_2.jpg" alt="Multimètre — vue 2" loading="lazy" />
-          </a>
-          <a href="images/multimetre_3.jpg" target="_blank" rel="noopener">
-            <img src="images/multimetre_3.jpg" alt="Multimètre — vue 3" loading="lazy" />
-          </a>
-        </div>
-      </article>
-
-      <!-- SAE Régulateur -->
-      <article class="project featured stacked" id="sae-regulateur">
-        <div class="project-text">
-          <p class="tag">SAE — Régulateur de température</p>
-          <h3>Régulateur de température</h3>
-          <p>
-            Projet le plus complet de la première année : analyse fonctionnelle complète,
-            conception et soudure du prototype sur plaque pastillée, et rédaction d'un
-            dossier de fabrication détaillé.
-          </p>
-
-          <h4 class="sub">Démarche</h4>
-          <ul class="bullets">
-            <li><strong>Analyse fonctionnelle :</strong> décomposition de toutes les étapes et fonctions en schéma fonctionnel</li>
-            <li><strong>Conception :</strong> schémas et prototypes du régulateur</li>
-            <li><strong>Réalisation :</strong> soudure sur plaque pastillée</li>
-            <li><strong>Documentation :</strong> rédaction d'un compte rendu de chaque fonction réalisée à partir du cahier des charges</li>
-            <li><strong>Validation :</strong> procédure d'essai après chaque étape pour vérifier le bon fonctionnement</li>
-          </ul>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-01" class="ac-tag">AC 11.01 — Analyse fonctionnelle</a>
-            <a href="#ac-11-02" class="ac-tag">AC 11.02 — Prototype</a>
-            <a href="#ac-11-03" class="ac-tag">AC 11.03 — Dossier de fabrication</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-          </div>
-
-          <div class="cv-actions">
-            <a href="images/rapport_regulateur.pdf" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir le rapport (PDF)</a>
-            <a href="images/rapport_regulateur.pdf" download class="btn btn-ghost">Télécharger</a>
-          </div>
-        </div>
-
-        <div class="pdf-frame pdf-frame-inline">
-          <embed src="images/rapport_regulateur.pdf#view=FitH" type="application/pdf" />
-        </div>
-      </article>
-
-      <!-- SAE Robot Suiveur de Ligne -->
-      <article class="project featured reverse" id="sae-robot">
-        <div class="project-text">
-          <p class="tag">SAE — Robot Suiveur de Ligne</p>
-          <h3>Robot Suiveur de Ligne</h3>
-          <p>
-            Projet réalisé sur <strong>3 semaines en groupe de 3</strong> (avec Enzo Sam Seng
-            et Abdou Ramanou) : concevoir un robot capable de suivre une ligne au sol à l'aide
-            de différents capteurs. Nous nous sommes réparti les tâches, chacun prenant en
-            charge un type de capteur en particulier.
-          </p>
-
-          <h4 class="sub">Suivi de ligne — capteurs CNY70</h4>
-          <ul class="bullets">
-            <li><strong>Principe :</strong> réflexion d'une lumière infrarouge — surface claire = forte réflexion, ligne noire = faible → distinction blanc / noir.</li>
-            <li><strong>4 capteurs CNY70</strong> pour le suivi, lus en analogique (1024 sur du noir, 0 sur du blanc, via deux résistances).</li>
-            <li>Lecture simultanée des 4 pins → prise de mesure très rapide et correction de trajectoire fluide.</li>
-          </ul>
-
-          <h4 class="sub">Détection de marque</h4>
-          <ul class="bullets">
-            <li><strong>2 capteurs CNY70</strong> supplémentaires détectent les marques latérales.</li>
-            <li>Selon le circuit, ces marques déclenchent des instructions spécifiques pour le robot.</li>
-          </ul>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-01" class="ac-tag">AC 11.01 — Analyse fonctionnelle</a>
-            <a href="#ac-11-02" class="ac-tag">AC 11.02 — Prototype</a>
-            <a href="#ac-11-03" class="ac-tag">AC 11.03 — Dossier de fabrication</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-            <a href="#ac-12-02" class="ac-tag">AC 12.02 — Identifier un dysfonctionnement</a>
-            <a href="#ac-12-03" class="ac-tag">AC 12.03 — Décrire un dysfonctionnement</a>
-          </div>
-        </div>
-
-        <div class="project-gallery">
-          <figure class="shot">
-            <a href="images/cny70.jpg" target="_blank" rel="noopener">
-              <img src="images/cny70.jpg" alt="Capteur CNY70 utilisé pour le suivi de ligne" loading="lazy" />
-            </a>
-            <figcaption>Capteur CNY70 — détection infrarouge de la ligne</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- SAE Automatisme — Chaîne de production -->
-      <article class="project featured" id="sae-automatisme">
-        <div class="project-text">
-          <p class="tag">SAE — Automatisme &amp; Chaîne de production</p>
-          <h3>Station de traitements multiples avec four (MPO)</h3>
-          <p>
-            Projet réalisé <strong>en binôme</strong> avec Arda Acar : programmer la maquette
-            industrielle <strong>MPO</strong> comme une véritable machine de production, autour
-            d'un <strong>GPN (Grafcet de Production Normal)</strong>.
-          </p>
-
-          <h4 class="sub">Les Grafcet réalisés</h4>
-          <ul class="bullets">
-            <li><strong>GPN :</strong> cuisson au four → sciage → évacuation par la bande transporteuse.</li>
-            <li><strong>Initialisation :</strong> évacue les pièces restantes et remet la machine en position de référence.</li>
-            <li><strong>Conduite :</strong> sur « Départ cycle », lance le GPN en boucle jusqu'à l'arrêt en fin de cycle.</li>
-            <li><strong>Arrêt d'urgence :</strong> stoppe immédiatement toutes les actions et réinitialise les Grafcet.</li>
-          </ul>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-01" class="ac-tag">AC 11.01 — Analyse fonctionnelle</a>
-            <a href="#ac-11-02" class="ac-tag">AC 11.02 — Prototype</a>
-            <a href="#ac-11-03" class="ac-tag">AC 11.03 — Dossier de fabrication</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-            <a href="#ac-12-02" class="ac-tag">AC 12.02 — Identifier un dysfonctionnement</a>
-            <a href="#ac-12-03" class="ac-tag">AC 12.03 — Décrire un dysfonctionnement</a>
-          </div>
-        </div>
-
-        <div class="project-gallery cols-2">
-          <figure class="shot">
-            <a href="images/IMG_0445.png" target="_blank" rel="noopener">
-              <img src="images/IMG_0445.png" alt="Maquette MPO — station de traitements multiples avec four, scie et bande transporteuse" loading="lazy" />
-            </a>
-            <figcaption>Maquette MPO — four, scie et bande transporteuse</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="images/IMG_0446.png" target="_blank" rel="noopener">
-              <img src="images/IMG_0446.png" alt="Écran de supervision Schneider Harmony (IHM) de la maquette MPO" loading="lazy" />
-            </a>
-            <figcaption>Supervision Schneider Harmony (IHM)</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- SAE Énergie — Armoire électrique -->
-      <article class="project featured reverse" id="sae-energie">
-        <div class="project-text">
-          <p class="tag">SAE — Énergie &amp; Armoire électrique</p>
-          <h3>Câblage d'une armoire électrique</h3>
-          <p>
-            Projet réalisé <strong>en binôme</strong> avec Arda Acar : câblage d'une armoire
-            électrique, tests et analyse des composants, vérification des sorties automate et
-            tests de continuité, à partir de l'analyse du schéma fourni.
-          </p>
-
-          <h4 class="sub">Analyse du fonctionnement</h4>
-          <ul class="bullets">
-            <li><strong>Protection :</strong> sectionneur de consignation + disjoncteurs magnétothermiques (commande et prise 230 V).</li>
-            <li><strong>Partie opérative :</strong> disjoncteur triphasé réglable → contacteur (bobine) → double contacteur avec inverseur de sens moteur.</li>
-            <li><strong>Commande :</strong> câblage d'après les schémas reliant les sorties automate aux capteurs et actionneurs.</li>
-          </ul>
-
-          <h4 class="sub">Consignation &amp; sécurité</h4>
-          <ul class="bullets">
-            <li><strong>Consignation</strong> de l'armoire (sectionneur coupé puis verrouillé) avant chaque intervention.</li>
-            <li><strong>VAT</strong> (vérification d'absence de tension) : un bip confirme la connexion des bornes.</li>
-            <li><strong>EPI :</strong> tapis isolant, gants, sous-gants, casque et visière.</li>
-          </ul>
-
-          <h4 class="sub">Compétences travaillées</h4>
-          <div class="ac-tags">
-            <a href="#ac-11-01" class="ac-tag">AC 11.01 — Analyse fonctionnelle</a>
-            <a href="#ac-12-01" class="ac-tag">AC 12.01 — Procédure d'essais</a>
-          </div>
-        </div>
-
-        <div class="project-gallery">
-          <figure class="shot">
-            <a href="images/IMG_20241002_131930.jpg" target="_blank" rel="noopener">
-              <img src="images/IMG_20241002_131930.jpg" alt="Armoire électrique câblée — disjoncteurs, contacteurs et borniers" loading="lazy" />
-            </a>
-            <figcaption>Armoire électrique câblée — disjoncteurs, contacteurs et borniers</figcaption>
-          </figure>
-        </div>
-      </article>
-    </section>
-
-    <!-- PARCOURS -->
-    <section id="parcours" class="reveal">
-      <div class="section-head">
-        <p class="kicker">Parcours</p>
-        <h2>Formation &amp; expérience</h2>
-      </div>
-
-      <div class="timeline-grid">
+      <div class="grid-2">
         <div>
-          <h3 class="timeline-title">Formation</h3>
+          <h3 class="group-title">Formation</h3>
           <ol class="timeline">
             <li>
-              <span class="dot-tl"></span>
-              <p class="time">2025 — En cours</p>
-              <h4>BUT Génie Électrique &amp; Informatique Industrielle</h4>
-              <p class="place">IUT de Troyes — Université de Reims Champagne-Ardenne</p>
-              <p>
-                Formation pluridisciplinaire en trois ans : électronique, automatique,
-                programmation orientée objet, réseaux industriels (TCP/IP, Modbus, CAN),
-                traitement numérique du signal, maintenance, physique appliquée.
-              </p>
+              <p class="when">2025 — en cours</p>
+              <h4>BUT Génie Électrique et Informatique Industrielle</h4>
+              <p class="where">IUT de Troyes · 2e année, parcours ESE</p>
+              <p>Électronique, systèmes embarqués, automatisme, programmation orientée objet, réseaux industriels, traitement du signal.</p>
             </li>
             <li>
-              <span class="dot-tl"></span>
-              <p class="time">2020 — 2023</p>
+              <p class="when">2020 — 2023</p>
               <h4>Baccalauréat général</h4>
-              <p class="place">Lycée Chrestiens de Troyes</p>
-              <p>Spécialités : Mathématiques, Numérique et Sciences Informatiques.</p>
+              <p class="where">Lycée Chrestien de Troyes</p>
+              <p>Spécialités Mathématiques et Numérique et Sciences Informatiques.</p>
             </li>
           </ol>
         </div>
-
         <div>
-          <h3 class="timeline-title">Expérience professionnelle</h3>
+          <h3 class="group-title">Expérience</h3>
           <ol class="timeline">
             <li>
-              <span class="dot-tl"></span>
-              <p class="time">Septembre 2024 — En cours</p>
+              <p class="when">Sept. 2024 — août 2026</p>
               <h4>Employé polyvalent — Intermarché</h4>
-              <p class="place">Triangle Intérim · Saint-Julien-les-Villas (10800)</p>
-              <ul class="bullets">
-                <li>Tenue de caisse</li>
-                <li>Mise en rayon, réapprovisionnement et entretien des rayons</li>
-                <li>Passage des commandes et gestion des inventaires</li>
-                <li>Retrait et enregistrement des colis</li>
-                <li>Formation des nouveaux caissiers</li>
-              </ul>
+              <p class="where">Triangle Intérim · Saint-Julien-les-Villas</p>
+              <p>Caisse, mise en rayon, commandes et inventaires, colis, préparation drive et livraisons, formation des nouveaux caissiers.</p>
             </li>
             <li>
-              <span class="dot-tl"></span>
-              <p class="time">Mai 2024 — Septembre 2024</p>
-              <h4>Employé polyvalent — LIDL</h4>
-              <p class="place">Troyes (10000)</p>
-              <p>CDD durant l'été 2024.</p>
+              <p class="when">Mai — sept. 2024</p>
+              <h4>Employé polyvalent — Lidl</h4>
+              <p class="where">Troyes · CDD d'été</p>
             </li>
           </ol>
+          <h3 class="group-title">Centres d'intérêt</h3>
+          <ul class="inset-list plain">
+            <li><span class="txt"><strong>Street lifting</strong> — pratique et compétition au niveau régional depuis 2020</span></li>
+            <li><span class="txt"><strong>Voyages</strong> — découverte de l'Europe et de l'Afrique</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- CV -->
-    <section id="cv" class="reveal">
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="section-head">
-        <p class="kicker">Curriculum Vitae</p>
-        <h2>Mon CV</h2>
-        <p class="lead">CV consultable en ligne ou téléchargeable au format PDF.</p>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Parlons de votre projet</h2>
+        <p class="section-intro">Stage, alternance ou simple échange : écrivez-moi.</p>
       </div>
-      <div class="cv-actions">
-        <a href="images/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir le PDF</a>
-        <a href="images/cv.pdf" download class="btn btn-ghost">Télécharger</a>
-      </div>
-      <div class="pdf-frame">
-        <embed src="images/cv.pdf#view=FitH" type="application/pdf" />
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="reveal">
-      <div class="section-head">
-        <p class="kicker">Contact</p>
-        <h2>Travaillons ensemble</h2>
-        <p class="lead">Stage à partir de janvier 2027, alternance, ou simple échange — n'hésitez pas à me contacter.</p>
-      </div>
-
-      <div class="contact-grid">
-        <a href="mailto:samy.mansouri@etudiant.univ-reims.fr" class="contact-card">
-          <span class="ico" aria-hidden="true">✉</span>
-          <strong>Email</strong>
-          <span>samy.mansouri@etudiant.univ-reims.fr</span>
-        </a>
-        <a href="tel:+33781479206" class="contact-card">
-          <span class="ico" aria-hidden="true">📞</span>
-          <strong>Téléphone</strong>
-          <span>07 81 47 92 06</span>
-        </a>
-        <a href="https://www.linkedin.com/in/samy-mansouri" target="_blank" rel="noopener" class="contact-card">
-          <span class="ico" aria-hidden="true">in</span>
-          <strong>LinkedIn</strong>
-          <span>linkedin.com/in/samy-mansouri</span>
-        </a>
-        <div class="contact-card">
-          <span class="ico" aria-hidden="true">📍</span>
-          <strong>Localisation</strong>
-          <span>Bréviandes (Aube) — Grand Est, France</span>
-        </div>
-      </div>
+      <ul class="inset-list contact-list">
+        <li><a href="mailto:samy.mansouri@etudiant.univ-reims.fr"><span class="code">E-mail</span><span class="txt">samy.mansouri@etudiant.univ-reims.fr</span><span class="chev" aria-hidden="true">›</span></a></li>
+        <li><a href="tel:+33781479206"><span class="code">Téléphone</span><span class="txt">07 81 47 92 06</span><span class="chev" aria-hidden="true">›</span></a></li>
+        <li><a href="https://www.linkedin.com/in/samy-mansouri" target="_blank" rel="noopener"><span class="code">LinkedIn</span><span class="txt">linkedin.com/in/samy-mansouri</span><span class="chev" aria-hidden="true">›</span></a></li>
+        <li><a href="images/cv.pdf" target="_blank" rel="noopener"><span class="code">CV</span><span class="txt">Ouvrir le CV en PDF</span><span class="chev" aria-hidden="true">›</span></a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="foot">
-    <small>© <span id="year"></span> Samy Mansouri — Portfolio personnel.</small>
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Samy Mansouri · Portfolio personnel</p>
   </footer>
 
-  <a href="#top" id="back-to-top" aria-label="Retour en haut" title="Retour en haut">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </a>
+  <!-- Barre d'onglets (écrans étroits) -->
+  <nav class="tabbar" aria-label="Navigation rapide">
+    <a href="#top" data-nav="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a>
+    <a href="#projets" data-nav="projets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span>Projets</span></a>
+    <a href="#competences" data-nav="competences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Compétences</span></a>
+    <a href="#parcours" data-nav="parcours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Parcours</span></a>
+    <a href="#contact" data-nav="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
+  </nav>
 
   <script src="script.js" defer></script>
 </body>
